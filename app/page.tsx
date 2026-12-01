@@ -1,6 +1,37 @@
 import Navbar from "@/components/Navbar";
 
+import MovieCard from "../components/MovieCard";
+
 export default function Home() {
+  const featuredMovies = [
+    {
+      title: "Interstellar",
+      year: 2014,
+      rating: 4.8,
+      reviewerCount: 1250,
+      featuredOpinion: "A beautiful exploration of love, time, and sacrifice.",
+      href: "/movies/interstellar",
+    },
+    {
+      title: "Get Out",
+      year: 2017,
+      rating: 4.6,
+      reviewerCount: 980,
+      featuredOpinion:
+        "A brilliant horror film with something important to say.",
+      href: "/movies/get-out",
+    },
+    {
+      title: "Everything Everywhere All at Once",
+      year: 2022,
+      rating: 4.7,
+      reviewerCount: 870,
+      featuredOpinion:
+        "An unpredictable story about family, identity, and possibility.",
+      href: "/movies/everything-everywhere-all-at-once",
+    },
+  ];
+
   return (
     <main className="min-h-screen">
       <Navbar />
@@ -18,8 +49,8 @@ export default function Home() {
         </h1>
 
         <p className="mt-8 max-w-2xl text-lg leading-8 text-[var(--foreground)]/65">
-          Discover movies and shows, share your perspective, and connect
-          with people who love talking about what they watch.
+          Discover movies and shows, share your perspective, and connect with
+          people who love talking about what they watch.
         </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-4">
@@ -36,6 +67,27 @@ export default function Home() {
           >
             Join the Conversation
           </a>
+        </div>
+      </section>
+      <section className="mx-auto w-full max-w-7xl px-6 pb-24">
+        <div className="mb-8">
+          <p className="mb-2 text-sm font-medium uppercase tracking-widest text-[var(--accent)]">
+            Community favorites
+          </p>
+
+          <h2 className="text-3xl font-bold">
+            Discover something worth discussing.
+          </h2>
+
+          <p className="mt-2 text-[var(--foreground)]/60">
+            Films and perspectives from the Reelrate community.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredMovies.map((movie) => (
+            <MovieCard key={movie.title} {...movie} />
+          ))}
         </div>
       </section>
     </main>
