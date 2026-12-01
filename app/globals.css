@@ -1,49 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Brand colors */
+  --background: #020202;
+  --foreground: #FEFEFA;
+  --accent: #E9C46A;
+
+  /* Surfaces */
+  --surface: #111111;
+  --surface-hover: #1A1A1A;
+  --border: #292929;
+
+  /* Typography */
+  --font-primary: Arial, Helvetica, sans-serif;
+
+  /* Shape and motion */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --transition-default: 200ms ease-in-out;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-primary);
 }
-
-/* =================================
-   REELRATE DESIGN SYSTEM
-   ================================= */
-
-:root {
-  --color-background: #020202;
-  --color-foreground: #FEFEFA;
-  --color-accent: #E9C46A;
-
-  --color-surface: #111111;
-  --color-surface-hover: #1A1A1A;
-  --color-border: #292929;
-
-  --font-primary: Arial, Helvetica, sans-serif;
-
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-
-  --transition-default: 200ms ease-in-out;
-}
-
